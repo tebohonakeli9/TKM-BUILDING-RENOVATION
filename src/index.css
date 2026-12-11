@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --color-navy: #0C1A4B;
+  --color-bright: #1B8FDB;
+  --color-sky: #5BB8F0;
+  --color-ice: #F2F7FC;
+  --color-ink: #0F172A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color: #0F172A;
+    background-color: #F2F7FC;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+.font-display-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+/* Smooth fade-in on scroll for sections outside Home */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle bouncing scroll hint */
+@keyframes tkm-bounce-hint {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-scroll-hint {
+  animation: tkm-bounce-hint 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-scroll-hint {
+    animation: none;
+  }
+}

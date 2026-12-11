@@ -1,0 +1,6 @@
+{
+  "name": "TKM Building & Renovation",
+  "description": "TKM Building & Renovation (TKM Housing and Management Properties (Pty) Ltd) — reliable building, renovations, bricklaying, plastering, tiling, painting, and roofing services in Phuthaditjhaba (QwaQwa), Free State.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
